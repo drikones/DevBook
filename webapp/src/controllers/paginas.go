@@ -14,3 +14,8 @@ func CarregarTelaLogin(w http.ResponseWriter, r *http.Request) {
 func CarregarPaginaDeCadastro(w http.ResponseWriter, r *http.Request) {
 	utils.ExecutarTemplate(w, "cadastro.html", nil)
 }
+
+// CarregarPaginaPrincipal carrega a página prncipal com as publicações
+func CarregarPaginaPrincipal(w http.ResponseWriter, r *http.Request) {
+	utils.ExecutarTemplate(w, "home.html", nil)
+}
