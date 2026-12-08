@@ -1,0 +1,14 @@
+{{ define "publicacoes" }}
+<div class="container mt-4" id="publicacoes">
+    {{ range . }}
+    <div class="jumbotron">
+        <h1 class="display-4">{{ .Titulo }}</h1>
+        <p class="lead" style="white-space: pre-wrap;">{{ .Conteudo }}</p>
+        <hr class="my-4">
+        <p class="mb-0">Por {{ .AutorNick }} em {{ .CriadaEm.Format "02/01/2006 15:04" }}</p>
+    </div>
+    {{ else }}
+    <p>Nenhuma publicação ainda.</p>
+    {{ end }}
+</div>
+{{ end }}

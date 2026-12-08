@@ -6,45 +6,13 @@
     <link href="/assets/css/bootstrap-4.6.2.min.css" rel="stylesheet"/>
 </head>
 <body>
-    <nav class="navbar navbar-expand navbar-dark bg-dark">
-        <a class="navbar-brand" href="/home">DevBook</a>
-        <div class="navbar-nav">
-            <a class="nav-link active" href="/home">Página principal</a>
-        </div>
-    </nav>
+    {{ template "navbar" }}
 
-    <div class="container mt-4">
-        <div>
-            <h2>Nova publicação</h2>
-            <form id="nova-publicacao">
-                <div class="form-group">
-                    <label for="titulo">Título</label>
-                    <input type="text" class="form-control" id="titulo" name="titulo" placeholder="Digite o título">
-                </div>
-                <div class="form-group">
-                    <label for="conteudo">Conteúdo</label>
-                    <textarea class="form-control" id="conteudo" name="conteudo" rows="4" placeholder="Escreva a sua publicação"></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary">Publicar</button>
-            </form>
-        </div>
-    </div>
+    {{ template "formulario-publicacao" }}
 
-    <div class="container mt-4" id="publicacoes">
-        {{ range . }}
-        <div class="jumbotron">
-            <h1 class="display-4">{{ .Titulo }}</h1>
-            <p class="lead" style="white-space: pre-wrap;">{{ .Conteudo }}</p>
-            <hr class="my-4">
-            <p class="mb-0">Por {{ .AutorNick }} em {{ .CriadaEm.Format "02/01/2006 15:04" }}</p>
-        </div>
-        {{ else }}
-        <p>Nenhuma publicação ainda.</p>
-        {{ end }}
-    </div>
+    {{ template "publicacoes" . }}
 
-    <footer class="bg-dark text-white text-center py-3 mt-4">
-        <p class="mb-0">DevBook 2020. Todos os direitos reservados</p>
-    </footer>
+    {{ template "rodape" }}
+    {{ template "scripts" }}
 </body>
 </html>

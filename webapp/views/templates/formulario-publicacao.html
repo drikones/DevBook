@@ -1,0 +1,18 @@
+{{ define "formulario-publicacao" }}
+<div class="container mt-4">
+    <div>
+        <h2>Nova publicação</h2>
+        <form id="nova-publicacao">
+            <div class="form-group">
+                <label for="titulo">Título</label>
+                <input type="text" class="form-control" id="titulo" name="titulo" placeholder="Digite o título">
+            </div>
+            <div class="form-group">
+                <label for="conteudo">Conteúdo</label>
+                <textarea class="form-control" id="conteudo" name="conteudo" rows="4" placeholder="Escreva a sua publicação"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Publicar</button>
+        </form>
+    </div>
+</div>
+{{ end }}
