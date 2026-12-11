@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>DevBook - Atualizar publicação</title>
+    <link href="/assets/css/bootstrap-4.6.2.min.css" rel="stylesheet"/>
+</head>
+<body>
+    {{ template "navbar" }}
+
+    <div class="container mt-4">
+        <h2>Atualizar publicação</h2>
+        <form id="atualizar-publicacao" data-publicacao-id="{{ .ID }}">
+            <div class="form-group">
+                <label for="titulo">Título</label>
+                <input type="text" class="form-control" id="titulo" name="titulo" value="{{ .Titulo }}" required>
+            </div>
+            <div class="form-group">
+                <label for="conteudo">Conteúdo</label>
+                <textarea class="form-control" id="conteudo" name="conteudo" rows="4" required>{{ .Conteudo }}</textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Salvar alterações</button>
+            <a href="/home" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+
+    {{ template "rodape" }}
+    {{ template "scripts" }}
+    <script src="/assets/js/atualizar-publicacao.js"></script>
+</body>
+</html>
