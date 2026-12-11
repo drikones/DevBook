@@ -1,4 +1,5 @@
 $('#nova-publicacao').on('submit', criarPublicacao)
+$('.curtir-publicacao').on('click', curtirPublicacao)
 
 function criarPublicacao(evento){
     evento.preventDefault();
@@ -14,5 +15,24 @@ function criarPublicacao(evento){
     }).fail(function(){
         alert("erro ao criar a publicação!");
     })
+}
 
+function curtirPublicacao(evento){
+    evento.preventDefault();
+
+    const elementoClicado = $(evento.target)
+    const publicacaoId = elementoClicado.closest('div').data('publicacao-id')
+    elementoClicado.prop('disabled', true);
+    $.ajax({
+        url: `/publicacoes/${publicacaoId}/curtir`,
+        method: "PATCH"
+    }).done(function(){
+        const contadorDeCurtidas = elementoClicado.next('span');
+        const quantidadeDeCurtidas = parseInt(contadorDeCurtidas.text());
+        contadorDeCurtidas.text(quantidadeDeCurtidas + 1);
+    }).fail(function(){
+        alert("Erro ao curtir a publicação");
+    }).always(function(){
+        elementoClicado.prop('disabled', false);
+    })
 }

@@ -12,4 +12,10 @@ var rotasPublicacoes = []Rota{
 		Funcao:             controllers.CriarPublicacoes,
 		RequerAutenticacao: true,
 	},
+	{
+		URI:                "/publicacoes/{publicacaoId}/curtir",
+		Metodo:             http.MethodPatch,
+		Funcao:             controllers.CurtirPublicacao,
+		RequerAutenticacao: true,
+	},
 }
