@@ -1,19 +1,50 @@
 {{ define "publicacoes" }}
 <div class="container mt-4" id="publicacoes">
     {{ range .Publicacoes }}
-    <div class="jumbotron">
-        <h1 class="display-4">{{ .Titulo }}</h1>
-        <p class="lead" style="white-space: pre-wrap;">{{ .Conteudo }}</p>
-        <hr class="my-4">
-        <p class="mb-0">Por {{ .AutorNick }} em {{ .CriadaEm.Format "02/01/2006 15:04" }}</p>
-        {{ if (eq .AutorID $.UsuarioID) }}
-        <p>Botões curtir, editar e excluir</p>
-        {{ else }}
-        <p>Botões curtir</p>
-        {{end}}
-    </div>
+    {{ if (eq .AutorID $.UsuarioID) }}
+        {{ template "publicacao-com-permissao" . }}
     {{ else }}
-    <p>Nenhuma publicação ainda.</p>
+        {{ template "publicacao-sem-permissao" . }}
     {{ end }}
+{{ end }}
 </div>
+{{ end }}
+
+{{ define "cabecalho-publicacao" }}
+    <h1 class="display-4">{{ .Titulo }}</h1>
+    <p class="lead" style="white-space: pre-wrap;">{{ .Conteudo }}</p>
+    <hr class="my-4">
+    <p class="mb-0">Por {{ .AutorNick }} em {{ .CriadaEm.Format "02/01/2006 15:04" }}</p>
+{{ end }}
+
+{{ define "publicacao-com-permissao" }}
+    <div class="jumbotron" data-publicacao-id="{{ .ID }}">
+        {{ template "cabecalho-publicacao" . }}
+        <p>
+            {{ template "curtidas" . }}
+            {{ template "editar" . }}
+            {{ template "deletar" . }}
+        </p>
+    </div>
+{{ end }}
+
+{{ define "publicacao-sem-permissao" }}
+    <div class="jumbotron" data-publicacao-id="{{ .ID }}">
+        {{ template "cabecalho-publicacao" . }}
+        <p>
+            {{ template "curtidas" . }}
+        </p>
+    </div>
+{{ end }}
+
+{{ define "curtidas" }}
+    <span> {{ .Curtidas }} curtidas</span>
+{{ end }}
+
+{{ define "editar" }}
+    <a href="/editar">Editar Publicação</a>
+{{ end }}
+
+{{ define "deletar" }}
+    <a href="/deletar">Deletar Publicação</a>
 {{ end }}
