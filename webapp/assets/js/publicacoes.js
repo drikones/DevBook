@@ -1,6 +1,7 @@
 $('#nova-publicacao').on('submit', criarPublicacao)
 $(document).on('click', '.curtir-publicacao', curtirPublicacao)
 $(document).on('click', '.descurtir-publicacao', descurtirPublicacao)
+$(document).on('click', '.deletar-publicacao', deletarPublicacao)
 
 function criarPublicacao(evento){
     evento.preventDefault();
@@ -63,5 +64,29 @@ function descurtirPublicacao(evento){
         alert("Erro ao descurtir a publicação");
     }).always(function(){
         elementoClicado.prop('disabled', false);
+    })
+}
+
+function deletarPublicacao(evento){
+    evento.preventDefault();
+
+    if (!window.confirm('Tem certeza de que deseja excluir esta publicação?')) {
+        return;
+    }
+
+    const elementoClicado = $(evento.currentTarget)
+    const publicacao = elementoClicado.closest('[data-publicacao-id]')
+    const publicacaoId = publicacao.data('publicacao-id')
+
+    elementoClicado.css('pointer-events', 'none')
+    $.ajax({
+        url: `/publicacoes/${publicacaoId}`,
+        method: "DELETE"
+    }).done(function(){
+        publicacao.remove();
+    }).fail(function(){
+        alert("Erro ao excluir a publicação");
+    }).always(function(){
+        elementoClicado.css('pointer-events', '')
     })
 }

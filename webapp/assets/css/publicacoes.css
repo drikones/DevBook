@@ -1,0 +1,6 @@
+.curtir-publicacao,
+.descurtir-publicacao,
+.editar-publicacao,
+.deletar-publicacao {
+    cursor: pointer;
+}

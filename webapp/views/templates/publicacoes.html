@@ -43,13 +43,13 @@
 {{ end }}
 
 {{ define "editar" }}
-    <a href="/publicacoes/{{ .ID }}/editar" style="text-decoration: none">
+    <a href="/publicacoes/{{ .ID }}/editar" class="editar-publicacao" style="text-decoration: none">
         <i class="fas fa-edit"></i>
     </a>
 {{ end }}
 
 {{ define "deletar" }}
-    <a href="/deletar" style="text-decoration: none">
+    <a href="#" class="deletar-publicacao" style="text-decoration: none" title="Excluir publicação">
         <i class="fas fa-trash text-danger"></i>
     </a>
 {{ end }}
