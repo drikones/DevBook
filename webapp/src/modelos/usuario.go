@@ -128,6 +128,7 @@ func BuscarSeguindo(canal chan<- []Usuario, usuarioID uint64, r *http.Request) {
 	canal <- seguindo
 }
 
+// BuscarPublicacoes lista as publicações de um usuário
 func BuscarPublicacoes(canal chan<- []Publicacao, usuarioID uint64, r *http.Request) {
 	url := fmt.Sprintf("%s/usuarios/%d/publicacoes", config.ApiUrl, usuarioID)
 	response, erro := requisicoes.FazerRequisicaoComAutenticacao(r, http.MethodGet, url, nil)
