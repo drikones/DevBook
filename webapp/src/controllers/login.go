@@ -38,3 +38,9 @@ func FazerLogin(w http.ResponseWriter, r *http.Request) {
 
 	respostas.JSON(w, response.StatusCode, nil)
 }
+
+// FazerLogout remove os dados de autenticação e redireciona o usuário para o login.
+func FazerLogout(w http.ResponseWriter, r *http.Request) {
+	cookies.Deletar(w)
+	http.Redirect(w, r, "/login", http.StatusFound)
+}

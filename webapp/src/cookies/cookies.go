@@ -33,6 +33,17 @@ func Salvar(w http.ResponseWriter, ID, token string) error {
 	return nil
 }
 
+// Deletar remove as informações de autenticação do navegador.
+func Deletar(w http.ResponseWriter) {
+	http.SetCookie(w, &http.Cookie{
+		Name:     "dados",
+		Value:    "",
+		Path:     "/",
+		MaxAge:   -1,
+		HttpOnly: true,
+	})
+}
+
 // Ler retorna os valores armazenados no cookie
 func Ler(r *http.Request) (map[string]string, error) {
 	cookie, erro := r.Cookie("dados")
