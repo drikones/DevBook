@@ -13,9 +13,17 @@ function criarPublicacao(evento){
             conteudo: $('#conteudo').val(),
         }
     }).done(function() {
-        window.location = "/home";
+        Swal.fire({
+            icon: 'success',
+            title: 'Publicação cadastrada com sucesso!'
+        }).then(function() {
+            window.location = "/home";
+        });
     }).fail(function(){
-        alert("erro ao criar a publicação!");
+        Swal.fire({
+            icon: 'error',
+            title: 'Erro ao criar a publicação!'
+        });
     })
 }
 
@@ -37,7 +45,10 @@ function curtirPublicacao(evento){
         elementoClicado.removeClass('curtir-publicacao');
 
     }).fail(function(){
-        alert("Erro ao curtir a publicação");
+        Swal.fire({
+            icon: 'error',
+            title: 'Erro ao curtir a publicação'
+        });
     }).always(function(){
         elementoClicado.prop('disabled', false);
     })
@@ -61,7 +72,10 @@ function descurtirPublicacao(evento){
         elementoClicado.addClass('curtir-publicacao');
 
     }).fail(function(){
-        alert("Erro ao descurtir a publicação");
+        Swal.fire({
+            icon: 'error',
+            title: 'Erro ao descurtir a publicação'
+        });
     }).always(function(){
         elementoClicado.prop('disabled', false);
     })
@@ -70,23 +84,35 @@ function descurtirPublicacao(evento){
 function deletarPublicacao(evento){
     evento.preventDefault();
 
-    if (!window.confirm('Tem certeza de que deseja excluir esta publicação?')) {
-        return;
-    }
-
     const elementoClicado = $(evento.currentTarget)
     const publicacao = elementoClicado.closest('[data-publicacao-id]')
     const publicacaoId = publicacao.data('publicacao-id')
 
-    elementoClicado.css('pointer-events', 'none')
-    $.ajax({
-        url: `/publicacoes/${publicacaoId}`,
-        method: "DELETE"
-    }).done(function(){
-        publicacao.remove();
-    }).fail(function(){
-        alert("Erro ao excluir a publicação");
-    }).always(function(){
-        elementoClicado.css('pointer-events', '')
+    Swal.fire({
+        title: 'Excluir publicação?',
+        text: 'Tem certeza de que deseja excluir esta publicação?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Excluir',
+        cancelButtonText: 'Cancelar'
+    }).then(function(resultado) {
+        if (!resultado.isConfirmed) {
+            return;
+        }
+
+        elementoClicado.css('pointer-events', 'none')
+        $.ajax({
+            url: `/publicacoes/${publicacaoId}`,
+            method: "DELETE"
+        }).done(function(){
+            publicacao.remove();
+        }).fail(function(){
+            Swal.fire({
+                icon: 'error',
+                title: 'Erro ao excluir a publicação'
+            });
+        }).always(function(){
+            elementoClicado.css('pointer-events', '')
+        })
     })
 }

@@ -14,11 +14,18 @@ function criarUsuario(evento) {
             senha: $('#senha').val()
         })
     }).done(function () {
-        alert("Usuário cadastrado com sucesso!");
-        window.location = "/login";
+        Swal.fire({
+            icon: 'success',
+            title: 'Usuário cadastrado com sucesso!'
+        }).then(function () {
+            window.location = "/login";
+        });
     }).fail(function (erro) {
         var mensagem = erro.responseJSON && erro.responseJSON.erro;
-        alert("Erro ao cadastrar o usuário!");
+        Swal.fire({
+            icon: 'error',
+            title: 'Erro ao cadastrar o usuário!'
+        });
         console.log(mensagem);
     });
 }

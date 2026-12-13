@@ -14,8 +14,16 @@ function atualizarPublicacao(evento) {
             conteudo: formulario.find('[name="conteudo"]').val()
         }
     }).done(function() {
-        window.location = '/home'
+        Swal.fire({
+            icon: 'success',
+            title: 'Publicação editada com sucesso!'
+        }).then(function() {
+            window.location = '/home'
+        })
     }).fail(function() {
-        alert('Erro ao atualizar a publicação!')
+        Swal.fire({
+            icon: 'error',
+            title: 'Erro ao atualizar a publicação!'
+        })
     })
 }

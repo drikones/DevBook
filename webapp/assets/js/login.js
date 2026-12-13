@@ -15,7 +15,10 @@ function fazerLogin(evento) {
         window.location = "/home";
     }).fail(function (erro) {
         var mensagem = erro.responseJSON && erro.responseJSON.erro;
-        alert("Usuário ou senha inválidos!");
+        Swal.fire({
+            icon: 'error',
+            title: 'Usuário ou senha inválidos!'
+        });
         console.log(mensagem);
     });
 }
