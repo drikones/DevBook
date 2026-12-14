@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevBook - {{ .Usuario.Nome }}</title>
+    <link href="/assets/css/bootstrap-4.6.2.min.css" rel="stylesheet"/>
+    <link href="/assets/css/publicacoes.css" rel="stylesheet"/>
+</head>
+<body>
+    {{ template "navbar" }}
+
+    <div class="container mt-4">
+        <div class="card">
+            <div class="card-body">
+                <h3 class="card-title">{{ .Usuario.Nome }}</h3>
+                <h6 class="card-subtitle mb-3 text-muted">{{ .Usuario.Nick }}</h6>
+                <p class="card-text mb-1">E-mail: {{ .Usuario.Email }}</p>
+                <p class="card-text">Membro Desde: {{ .Usuario.CriadoEm.Format "02/01/2006" }}</p>
+                {{ if ne .Usuario.ID .UsuarioID }}
+                    {{ if .Seguindo }}
+                        <button type="button" class="btn btn-outline-danger mt-3" id="parar-de-seguir"
+                                data-usuario-id="{{ .Usuario.ID }}">Parar de seguir</button>
+                    {{ else }}
+                        <button type="button" class="btn btn-primary mt-3" id="seguir"
+                                data-usuario-id="{{ .Usuario.ID }}">Seguir</button>
+                    {{ end }}
+                {{ end }}
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-6 mb-3">
+                <div class="card h-100">
+                    <div class="card-header">
+                        Seguidores <span class="badge badge-secondary">{{ len .Usuario.Seguidores }}</span>
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        {{ range .Usuario.Seguidores }}
+                            <li class="list-group-item">
+                                <a href="/usuarios/{{ .ID }}">{{ .Nome }}</a> - {{ .Nick }}
+                            </li>
+                        {{ else }}
+                            <li class="list-group-item">Nenhum seguidor ainda.</li>
+                        {{ end }}
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <div class="card h-100">
+                    <div class="card-header">
+                        Seguindo <span class="badge badge-secondary">{{ len .Usuario.Seguindo }}</span>
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        {{ range .Usuario.Seguindo }}
+                            <li class="list-group-item">
+                                <a href="/usuarios/{{ .ID }}">{{ .Nome }}</a> - {{ .Nick }}
+                            </li>
+                        {{ else }}
+                            <li class="list-group-item">Não segue ninguém ainda.</li>
+                        {{ end }}
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <h4 class="mt-2">Publicações <span class="badge badge-secondary">{{ len .Publicacoes }}</span></h4>
+        {{ if not .Publicacoes }}
+            <p>Nenhuma publicação ainda.</p>
+        {{ end }}
+    </div>
+
+    {{ template "publicacoes" . }}
+
+    {{ template "rodape" }}
+    {{ template "scripts" }}
+    <script src="/assets/js/publicacoes.js"></script>
+    <script src="/assets/js/usuario.js"></script>
+</body>
+</html>

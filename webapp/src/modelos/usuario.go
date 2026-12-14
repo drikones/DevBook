@@ -24,10 +24,10 @@ type Usuario struct {
 
 // BuscarUsuarioCompleto faz 4 requisições na API paraa montar o perfil do usuário
 func BuscarUsuarioCompleto(usuarioID uint64, r *http.Request) (Usuario, error) {
-	canalUsuario := make(chan Usuario)
-	canalSeguidores := make(chan []Usuario)
-	canalSeguindo := make(chan []Usuario)
-	canalPublicacoes := make(chan []Publicacao)
+	canalUsuario := make(chan Usuario, 1)
+	canalSeguidores := make(chan []Usuario, 1)
+	canalSeguindo := make(chan []Usuario, 1)
+	canalPublicacoes := make(chan []Publicacao, 1)
 
 	go BuscarUsuario(canalUsuario, usuarioID, r)
 	go BuscarSeguidores(canalSeguidores, usuarioID, r)
@@ -62,7 +62,7 @@ func BuscarUsuarioCompleto(usuarioID uint64, r *http.Request) (Usuario, error) {
 
 		case publicacoesCarregadas := <-canalPublicacoes:
 			if publicacoesCarregadas == nil {
-				return Usuario{}, errors.New("Erro ao buscar quem o usuário está seguindo")
+				return Usuario{}, errors.New("Erro ao buscar as publicações do usuário")
 			}
 			publicacoes = publicacoesCarregadas
 
@@ -102,10 +102,19 @@ func BuscarSeguidores(canal chan<- []Usuario, usuarioID uint64, r *http.Request)
 	}
 	defer response.Body.Close()
 
+	if response.StatusCode >= http.StatusBadRequest {
+		canal <- nil
+		return
+	}
+
 	var seguidores []Usuario
 	if erro = json.NewDecoder(response.Body).Decode(&seguidores); erro != nil {
 		canal <- nil
 		return
+	}
+	// A API devolve null para listas vazias; nil aqui é reservado para falhas
+	if seguidores == nil {
+		seguidores = []Usuario{}
 	}
 	canal <- seguidores
 }
@@ -120,10 +129,19 @@ func BuscarSeguindo(canal chan<- []Usuario, usuarioID uint64, r *http.Request) {
 	}
 	defer response.Body.Close()
 
+	if response.StatusCode >= http.StatusBadRequest {
+		canal <- nil
+		return
+	}
+
 	var seguindo []Usuario
 	if erro = json.NewDecoder(response.Body).Decode(&seguindo); erro != nil {
 		canal <- nil
 		return
+	}
+	// A API devolve null para listas vazias; nil aqui é reservado para falhas
+	if seguindo == nil {
+		seguindo = []Usuario{}
 	}
 	canal <- seguindo
 }
@@ -138,10 +156,19 @@ func BuscarPublicacoes(canal chan<- []Publicacao, usuarioID uint64, r *http.Requ
 	}
 	defer response.Body.Close()
 
+	if response.StatusCode >= http.StatusBadRequest {
+		canal <- nil
+		return
+	}
+
 	var publicacoes []Publicacao
 	if erro = json.NewDecoder(response.Body).Decode(&publicacoes); erro != nil {
 		canal <- nil
 		return
+	}
+	// A API devolve null para listas vazias; nil aqui é reservado para falhas
+	if publicacoes == nil {
+		publicacoes = []Publicacao{}
 	}
 	canal <- publicacoes
 }

@@ -97,6 +97,50 @@ func CarregarPerfilDoUsuario(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	renderizarPerfil(w, r, usuarioID)
+}
+
+// CarregarPerfilDoUsuarioLogado carrega a página do perfil de quem está logado
+func CarregarPerfilDoUsuarioLogado(w http.ResponseWriter, r *http.Request) {
+	cookie, _ := cookies.Ler(r)
+	usuarioID, erro := strconv.ParseUint(cookie["id"], 10, 64)
+	if erro != nil {
+		respostas.JSON(w, http.StatusBadRequest, respostas.ErroAPI{Erro: erro.Error()})
+		return
+	}
+
+	renderizarPerfil(w, r, usuarioID)
+}
+
+// renderizarPerfil busca os dados do usuário e exibe a página de perfil
+func renderizarPerfil(w http.ResponseWriter, r *http.Request, usuarioID uint64) {
 	usuario, erro := modelos.BuscarUsuarioCompleto(usuarioID, r)
-	fmt.Println(usuario, erro)
+	if erro != nil {
+		respostas.JSON(w, http.StatusInternalServerError, respostas.ErroAPI{Erro: erro.Error()})
+		return
+	}
+
+	cookie, _ := cookies.Ler(r)
+	usuarioLogadoID, _ := strconv.ParseUint(cookie["id"], 10, 64)
+
+	seguindo := false
+	for _, seguidor := range usuario.Seguidores {
+		if seguidor.ID == usuarioLogadoID {
+			seguindo = true
+			break
+		}
+	}
+
+	// Publicacoes e UsuarioID são os campos esperados pelo template "publicacoes"
+	utils.ExecutarTemplate(w, "usuario.html", struct {
+		Usuario     modelos.Usuario
+		Publicacoes []modelos.Publicacao
+		UsuarioID   uint64
+		Seguindo    bool
+	}{
+		Usuario:     usuario,
+		Publicacoes: usuario.Publicacoes,
+		UsuarioID:   usuarioLogadoID,
+		Seguindo:    seguindo,
+	})
 }
