@@ -10,6 +10,16 @@ $(document).on('click', '#cancelar-edicao', function() {
     $('#editar-perfil').removeClass('d-none');
 })
 $(document).on('submit', '#formulario-edicao-perfil', atualizarPerfil)
+$(document).on('click', '#editar-senha', function() {
+    $('#formulario-edicao-senha').removeClass('d-none');
+    $(this).addClass('d-none');
+})
+$(document).on('click', '#cancelar-edicao-senha', function() {
+    $('#formulario-edicao-senha').addClass('d-none');
+    $('#editar-senha').removeClass('d-none');
+    $('#formulario-edicao-senha')[0].reset();
+})
+$(document).on('submit', '#formulario-edicao-senha', atualizarSenha)
 
 function atualizarPerfil(evento) {
     evento.preventDefault();
@@ -40,6 +50,49 @@ function atualizarPerfil(evento) {
         Swal.fire({
             icon: 'error',
             title: mensagem || 'Erro ao atualizar o perfil!'
+        });
+    });
+}
+
+function atualizarSenha(evento) {
+    evento.preventDefault();
+
+    var formulario = $(this);
+    var botao = formulario.find('button[type="submit"]');
+    var novaSenha = $('#nova-senha').val();
+
+    if (novaSenha !== $('#confirmar-nova-senha').val()) {
+        Swal.fire({
+            icon: 'error',
+            title: 'A confirmação da nova senha não confere!'
+        });
+        return;
+    }
+
+    botao.prop('disabled', true);
+
+    $.ajax({
+        url: `/usuarios/${$('#editar-perfil').data('usuario-id')}/atualizar-senha`,
+        method: 'PATCH',
+        contentType: 'application/json',
+        data: JSON.stringify({
+            atual: $('#senha-atual').val(),
+            nova: novaSenha
+        })
+    }).done(function() {
+        formulario[0].reset();
+        $('#formulario-edicao-senha').addClass('d-none');
+        $('#editar-senha').removeClass('d-none');
+        Swal.fire({
+            icon: 'success',
+            title: 'Senha atualizada com sucesso!'
+        });
+    }).fail(function(erro) {
+        botao.prop('disabled', false);
+        var mensagem = erro.responseJSON && erro.responseJSON.erro;
+        Swal.fire({
+            icon: 'error',
+            title: mensagem || 'Erro ao atualizar a senha!'
         });
     });
 }
