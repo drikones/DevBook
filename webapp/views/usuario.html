@@ -111,9 +111,15 @@
 
     {{ template "publicacoes" . }}
 
+    {{ if eq .Usuario.ID .UsuarioID }}
+        <div class="container mt-4 text-center">
+            <button type="button" class="btn btn-danger" id="excluir-perfil">Excluir perfil</button>
+        </div>
+    {{ end }}
+
     {{ template "rodape" }}
     {{ template "scripts" }}
     <script src="/assets/js/publicacoes.js"></script>
-    <script src="/assets/js/usuario.js?v=3"></script>
+    <script src="/assets/js/usuario.js?v=4"></script>
 </body>
 </html>

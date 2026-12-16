@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"strconv"
 	"webapp/src/config"
+	"webapp/src/cookies"
 	"webapp/src/requisicoes"
 	"webapp/src/respostas"
 
@@ -107,5 +108,32 @@ func alterarSeguimento(w http.ResponseWriter, r *http.Request, metodo, acao stri
 		return
 	}
 
+	respostas.JSON(w, response.StatusCode, nil)
+}
+
+// DeletarUsuario exclui, pela API, a conta de quem está logado e encerra a sessão
+func DeletarUsuario(w http.ResponseWriter, r *http.Request) {
+	// O ID vem do cookie para que só seja possível excluir a própria conta
+	cookie, _ := cookies.Ler(r)
+	usuarioID, erro := strconv.ParseUint(cookie["id"], 10, 64)
+	if erro != nil {
+		respostas.JSON(w, http.StatusBadRequest, respostas.ErroAPI{Erro: erro.Error()})
+		return
+	}
+
+	url := fmt.Sprintf("%s/usuarios/%d", config.ApiUrl, usuarioID)
+	response, erro := requisicoes.FazerRequisicaoComAutenticacao(r, http.MethodDelete, url, nil)
+	if erro != nil {
+		respostas.JSON(w, http.StatusInternalServerError, respostas.ErroAPI{Erro: erro.Error()})
+		return
+	}
+	defer response.Body.Close()
+
+	if response.StatusCode >= http.StatusBadRequest {
+		respostas.TratarStatusCodeDeErro(w, response)
+		return
+	}
+
+	cookies.Deletar(w)
 	respostas.JSON(w, response.StatusCode, nil)
 }

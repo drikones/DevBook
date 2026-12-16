@@ -1,5 +1,6 @@
 $('#seguir').on('click', seguirUsuario)
 $('#parar-de-seguir').on('click', pararDeSeguirUsuario)
+$('#excluir-perfil').on('click', excluirPerfil)
 
 $(document).on('click', '#editar-perfil', function() {
     $('#formulario-edicao-perfil').removeClass('d-none');
@@ -118,5 +119,43 @@ function alterarSeguimento(botao, acao, metodo, mensagemDeErro) {
             icon: 'error',
             title: mensagemDeErro
         });
+    })
+}
+
+function excluirPerfil() {
+    const botao = $(this)
+
+    Swal.fire({
+        title: 'Excluir perfil permanentemente?',
+        text: 'Esta operação não pode ser desfeita. Seu perfil, suas publicações e seus seguidores serão apagados. Deseja realmente realizar essa ação?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Sim, excluir meu perfil',
+        confirmButtonColor: '#dc3545',
+        cancelButtonText: 'Cancelar',
+        focusCancel: true
+    }).then(function(resultado) {
+        if (!resultado.isConfirmed) {
+            return;
+        }
+
+        botao.prop('disabled', true);
+        $.ajax({
+            url: '/perfil',
+            method: 'DELETE'
+        }).done(function() {
+            Swal.fire({
+                icon: 'success',
+                title: 'Perfil excluído com sucesso!'
+            }).then(function() {
+                window.location = '/login';
+            });
+        }).fail(function() {
+            botao.prop('disabled', false);
+            Swal.fire({
+                icon: 'error',
+                title: 'Erro ao excluir o perfil'
+            });
+        })
     })
 }
